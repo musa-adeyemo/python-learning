@@ -5,4 +5,8 @@
 # Tuple = ()
 
 fruits = ["Apple", "Orange", "Pineapple", "Banana"]
-print(fruits)
+
+# print(fruits[1])
+# print(len(fruits[2]))
+for fruit in fruits:
+    print(fruit)

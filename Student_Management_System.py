@@ -35,20 +35,20 @@ while True:
          print("\nStudent registered successfully.")
 
      elif choice == 2:
-         if  not students:
+         if not students:
              print("\nNo student registered yet.")
 
          else:
              count = 1
-         for student in students:
-             print(f"\nStudent {count}")
-             print("-" * 30)
-             print(f"Name: {student['Name']}")
-             print(f"Age: {student['Age']}")
-             print(f"Matriculation: {student['Matriculation']}")
-             print(f"Department: {student['Department']}")
-             print(f"Scores: {student['Scores']}")
-             count +=1
+             for student in students:
+                 print(f"\nStudent {count}")
+                 print("-" * 30)
+                 print(f"Name: {student['Name']}")
+                 print(f"Age: {student['Age']}")
+                 print(f"Matriculation: {student['Matriculation']}")
+                 print(f"Department: {student['Department']}")
+                 print(f"Scores: {student['Scores']}")
+                 count +=1
 
      elif choice == 3:
          search_number = input("Enter matriculation number: ").strip().upper()
@@ -141,7 +141,96 @@ while True:
                  break
          if not found:
              print("\nStudent not found!")
-             
+
+     elif choice == 6:
+         search_number = input("Enter Matriculation number").strip().upper()
+         found = False
+
+         for student in students:
+             if student['Matriculation'] == search_number:
+                 found = True
+
+                 print("\nSTUDENT FOUND!")
+                 print(f"Name: {student['Name']}")
+                 print(f"Matriculation: {student['Matriculation']}")
+
+                 total = 0
+                 for score in student['Scores']:
+                     total +=score
+                 average = total/len(student['scores'])
+
+                 if average >= 70:
+                     grade = "A"
+                     remark = "Excellent"
+                 elif average >= 60:
+                     grade = "B"
+                     remark = "Very Good"
+                 elif average >= 50:
+                     grade = "C"
+                     remark = "Good"
+                 elif average >= 45:
+                     grade = "D"
+                     remark = "Fair"
+                 elif average >= 40:
+                     grade = "E"
+                     remark = "Pass"
+                 else:
+                     grade = "F"
+                     remark = "Fail"
+
+                 print("\nSTUDENT RESULT")
+                 print("_" * 30)
+                 print(f"Scores: {student['Scores']}")    
+                 print(f"Total_Score: {total}")    
+                 print(f"Average: {average:.2f}")    
+                 print(f"Grade: {grade}")    
+                 print(f"Remark: {remark}")
+
+                 break
+         if not found:
+             print("\nStudent not found!")
+
+     elif choice == 7:
+         if not students:
+             print("\nNo student registered yet.")
+         else:
+             total_students = len(students)
+             passed = 0
+             failed = 0
+             class_total = 0
+             highest_average = 0
+             lowest_average = 100
+
+             for student in students:
+                 total = 0
+
+                 for score in student["Scores"]:
+                     total += score
+
+                 average = total / len(student["Scores"])
+                 class_total += average
+
+                 if average >= 40:
+                     passed += 1
+                 else:
+                     failed += 1
+
+                 if average >= highest_average:
+                     highest_average = average
+
+                 if average < lowest_average:
+                     lowest_average = average
+
+             class_average = class_total / total_students
+
+             print("\nCLASS STATISTICS")
+             print("-" * 35)
+             print(f"Total Students: {total_students}")
+             print(f"Students passed: {passed}")
+             print(f"Students Failed: {failed}")
+             print(f"Highest Average: {highest_average:.2f}")
+             print(f"Class Average: {class_average:.2f}")
+
      elif choice == 8:
          print("\nThank you for using Student Management System!")
          break
