@@ -5,7 +5,7 @@ while True:
      print("=" * 35)
      print(f"{'STUDENT MANAGEMENT SYSTEM':^35}")
      print("=" * 35)
-     print("\n1. Register a new system")
+     print("\n1. Register a new Student.")
      print("2. View all students")
      print("3. Search for a student")
      print("4. Update student information")
